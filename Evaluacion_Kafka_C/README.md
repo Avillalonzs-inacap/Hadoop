@@ -3,7 +3,7 @@
 - **Estudiante:** Andrés Villalón
 - **Usuario GitHub:** Avillalonzs-inacap
 - **Asignatura:** Big Data - INACAP
-- **Dashboard Looker Studio:** COMPLETAR_URL_PUBLICA
+- **Dashboard Looker Studio:** https://datastudio.google.com/reporting/4f4ce1fb-a0b8-4d1a-a358-10786c990b45
 
 ## Flujo
 
