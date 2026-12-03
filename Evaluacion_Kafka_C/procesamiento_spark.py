@@ -40,7 +40,7 @@ ESQUEMA_MENSAJE = StructType([
 ESQUEMA_EVENTOS = StructType(ESQUEMA_MENSAJE.fields + [
     StructField("kafka_particion", IntegerType()),
     StructField("kafka_offset", LongType()),
-    StructField("fecha_procesamiento", TimestampType())
+    StructField("fecha_kafka", TimestampType())
 ])
 
 
@@ -68,12 +68,13 @@ def ejecutar_streaming():
                .select(from_json(col("value").cast("string"),
                                  ESQUEMA_MENSAJE).alias("e"),
                        col("partition").alias("kafka_particion"),
-                       col("offset").alias("kafka_offset"))
-               .select("e.*", "kafka_particion", "kafka_offset")
+                       col("offset").alias("kafka_offset"),
+                       col("timestamp").alias("fecha_kafka"))
+               .select("e.*", "kafka_particion", "kafka_offset",
+                       "fecha_kafka")
                .filter(col("station_id").isNotNull()
                        & col("num_docks_available").isNotNull()
-                       & col("last_reported").isNotNull())
-               .withColumn("fecha_procesamiento", current_timestamp()))
+                       & col("last_reported").isNotNull()))
 
     (eventos.writeStream
      .format("json")
